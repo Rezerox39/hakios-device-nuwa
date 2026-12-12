@@ -1,0 +1,5 @@
+stock_images/
+dtb/extracted_nuwa/raw/
+dtb/extracted_nuwa/dts/
+__pycache__/
+*.pyc
