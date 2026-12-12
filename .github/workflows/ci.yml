@@ -1,0 +1,35 @@
+name: nuwa Device Repo CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check shell script syntax
+        run: |
+          bash -n scripts/extract_nuwa_hw.sh
+
+      - name: Validate OpenCore config.plist
+        run: |
+          python3 -c '
+          import plistlib
+          with open("opencore/config.plist", "rb") as f:
+              data = plistlib.load(f)
+          assert "Booter" in data and "Kernel" in data and "UEFI" in data
+          print("config.plist valid XML plist, keys:", list(data.keys()))
+          '
+
+      - name: Verify required directory layout
+        run: |
+          for d in docs dtb opencore scripts patches; do
+            test -d "$d"
+          done
+          test -f docs/NUWA_BRINGUP_PLAN.md
