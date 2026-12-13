@@ -14,15 +14,15 @@ Port of **hakiOS** (XNU Kernel + OpenCore ARM64) for the **Xiaomi 13 Pro (`nuwa`
 
 | Subsystem | Status | Notes |
 | :--- | :--- | :--- |
-| **Bootloader / OpenCore Chainload** | 🟡 In Progress | `xnu-opencore` + OpenDuet UEFI shim (`fastboot boot`) |
-| **Early Serial Console (GENI UART)** | 🟡 In Progress | Qualcomm GENI UART (`serial=3` / `console_screen=1`) |
-| **GICv3 Interrupts & Arch Timer** | 🟡 In Progress | GICD/GICR addresses from `nuwa` DTB |
-| **Simple Framebuffer (Boot Console)** | 🟡 In Progress | 3200×1440 GOP / carved-out FB (`gpu=0`) |
-| **RAMDisk RootFS (`/bin/sh`)** | 🟡 In Progress | Single-user / `bringup` kconfig shell boot |
+| **Bootloader / OpenCore Chainload** | 🟢 Working | `xnu-opencore` + OpenDuet (`HeaderVersion=4`, `fastboot boot` from RAM) -> `loader.efi` (`platform nuwa`) |
+| **Early Serial Console (GENI UART)** | 🟡 In Progress | Screen console (`console_screen=1`) verified; GENI UART (`0x00a9c000`) untested with physical serial cable |
+| **GICv3 Interrupts & Arch Timer** | 🟢 Working | GICD `0x17100000`, GICR `0x17180000`, virtual timer PPI 27 (`19.2 MHz`) verified on `cpus=1` |
+| **Simple Framebuffer (Boot Console)** | 🟢 Working | `MiniIOMobileFramebuffer` (`1440×3200`, `0xB8000000`, `gpu=0`) verified on hardware |
+| **RAMDisk RootFS (`/bin/sh`)** | 🟢 Working | **Milestone 1 Complete:** `apfs` RAMDisk (`rd=md0`) + `launchd` (PID 1) -> interactive `# ` shell |
 | **SPMI PMIC Arbiter v7** | 🔴 Not Started | Upstream `drivers/board/spmi.h` v7 (test `buttons=1` read-only first) |
 | **Graphics (`arcturus` / Adreno 740)** | 🔴 Not Started | Upstream `graphics/arcturus` (`common` branch) integration |
-| **UFS 4.0 Storage** | 🔴 Not Started | Qualcomm UFSHC (`ufs_native=1` / UEFI) |
-| **Touchscreen / USB-C** | 🔴 Not Started | Pending Milestone 1 RAMDisk shell stability |
+| **UFS 4.0 Storage** | 🔴 Not Started | `ufshc@1d84000` detected by OpenDuet; `phone_ufs_check` (`ufs_native=1`) next |
+| **Touchscreen / USB-C** | 🔴 Not Started | `fts@0` (`st,spi`, IRQ GPIO 25, RST GPIO 24, `st_fts_m2.ftb`) identified in `nuwa` DTBO |
 
 ## Repository Structure
 - `docs/` — Architecture, Milestone 1 bring-up plan (`NUWA_BRINGUP_PLAN.md`), and hardware memory maps
