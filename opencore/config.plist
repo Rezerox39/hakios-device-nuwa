@@ -37,7 +37,7 @@
 			<key>Path</key>
 			<string>BOOT/BOOTAA64.EFI</string>
 			<key>FramebufferBase</key>
-			<integer>0</integer>
+			<integer>3087007744</integer>
 		</dict>
 	</dict>
 	<key>DeviceTree</key>
